@@ -1,16 +1,44 @@
-# field_leads
+\# Field Leads
 
-A new Flutter project.
 
-## Getting Started
 
-This project is a starting point for a Flutter application.
+\## Server
 
-A few resources to get you started if this is your first Flutter project:
+Needs Node.js and PostgreSQL with an empty database `fieldleads`.
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+
+```powershell
+
+cd server
+
+npm install
+
+$env:DATABASE\_URL="postgres://postgres:YOUR\_PASSWORD@localhost:5432/fieldleads"
+
+npm start
+
+```
+
+
+
+\## App on a USB Android phone
+
+```powershell
+
+adb reverse tcp:3000 tcp:3000
+
+flutter run --dart-define=API\_URL=http://127.0.0.1:3000
+
+```
+
+
+
+Login: `rep1@field.test` / `password123`
+
+
+
+The release APK connects to 127.0.0.1:3000, so it needs the server running
+
+and `adb reverse`. Unfinished items are listed in DECISIONS.md.
+
